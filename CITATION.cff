@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this Lean verification, please cite the paper it checks."
+title: "Other-01 in Lean 4: the slowest-chain conjecture and the exact Miura-ori diameter"
+type: software
+authors:
+  - family-names: Watts
+    given-names: Simon
+license: MIT
+repository-code: "https://github.com/SimonRJ/other-01"
+date-released: 2026-12-20
+preferred-citation:
+  type: article
+  title: "The slowest-chain conjecture and the exact diameter of rectangular Miura-ori flip graphs"
+  authors:
+    - family-names: Watts
+      given-names: Simon
+  year: 2026
+  doi: 10.5281/zenodo.22019186

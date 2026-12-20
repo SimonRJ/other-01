@@ -1,0 +1,59 @@
+@Miura.diam_flipGraph : ∀ {m n : ℕ} [inst : NeZero m] [inst_1 : NeZero n],
+  2 ≤ m →
+    2 ≤ n →
+      ↑(Miura.flipGraph m n).diam =
+        ↑(min m n) / 12 * (3 * ↑(max m n) ^ 2 + ↑(min m n) ^ 2 - 4 + 3 * if Odd (m + n) then 1 else 0)
+'Miura.diam_flipGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Miura.diam_flipGraph_eq_Dmn : ∀ {m n : ℕ} [inst : NeZero m] [inst_1 : NeZero n],
+  2 ≤ m → 1 ≤ n → (Miura.flipGraph m n).diam = Miura.Dmn m n
+'Miura.diam_flipGraph_eq_Dmn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Miura.flipGraph_connected : ∀ {m n : ℕ} [inst : NeZero m] [inst_1 : NeZero n],
+  2 ≤ m → 1 ≤ n → (Miura.flipGraph m n).Connected
+'Miura.flipGraph_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Miura.slowest_chain : ∀ {m n : ℕ},
+  n ≤ m →
+    1 ≤ n →
+      ∀ (t : ℕ) (c : ℕ → ℕ),
+        (∀ j < t, 1 ≤ c j ∧ c j < m * n) →
+          (∀ (j : ℕ), j + 1 < t → c j < c (j + 1)) →
+            (∀ (j : ℕ), j + 1 < t → Miura.nu m n (c j) ≤ c (j + 1)) →
+              ∑ j ∈ Finset.range t, Miura.wt (m * n) (c j) ≤ Miura.Dmn m n
+'Miura.slowest_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Miura.slowest_chain_sharp : ∀ {m n : ℕ},
+  n ≤ m →
+    2 ≤ n →
+      let c := fun j => Miura.Bb m n (j + 1);
+      (∀ j < m + n - 2, 1 ≤ c j ∧ c j < m * n) ∧
+        (∀ (j : ℕ), j + 1 < m + n - 2 → c j < c (j + 1)) ∧
+          (∀ (j : ℕ), j + 1 < m + n - 2 → Miura.nu m n (c j) ≤ c (j + 1)) ∧
+            ∑ j ∈ Finset.range (m + n - 2), Miura.wt (m * n) (c j) = Miura.Dmn m n
+'Miura.slowest_chain_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Miura.disp_le_Dmn : ∀ {m n : ℕ},
+  1 ≤ m → 1 ≤ n → ∀ (φ : Fin m × Fin n → ℤ), Miura.IsLipschitz φ → Miura.disp φ ≤ Miura.Dmn m n
+'Miura.disp_le_Dmn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Miura.Dmn_closed_form : ∀ {m n : ℕ},
+  n ≤ m → 1 ≤ n → 12 * ↑(Miura.Dmn m n) = ↑n * (3 * ↑m ^ 2 + ↑n ^ 2 - 4 + 3 * if (m + n) % 2 = 1 then 1 else 0)
+'Miura.Dmn_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Miura.edist_flipGraph : ∀ {m n : ℕ} [inst : NeZero m] [inst_1 : NeZero n],
+  2 ≤ m → ∀ (f g : Miura.HeightFn m n), (Miura.flipGraph m n).edist f g = ↑(Miura.disp (Miura.diffHalf f g))
+'Miura.edist_flipGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Miura.iso : ∀ {m n : ℕ},
+  n ≤ m →
+    1 ≤ n →
+      ∀ (A : Finset (Fin m × Fin n)),
+        0 < A.card → A.card < m * n → A.card + Miura.Jsz m n A.card ≤ (Miura.cnbhd (Miura.grid m n) A).card
+'Miura.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Miura.step_price : ∀ (m n : ℕ),
+  n ≤ m →
+    1 ≤ n →
+      ∀ {s : ℕ},
+        0 < s →
+          s < m * n →
+            s + Miura.Jsz m n s ≤ m * n ∧ Miura.Lam m n s + Miura.wt (m * n) s ≤ Miura.Lam m n (s + Miura.Jsz m n s)
+'Miura.step_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Miura.Lam_top : ∀ (m n : ℕ),
+  n ≤ m → 1 ≤ n → Miura.Lam m n (m * n) = ∑ r ∈ Finset.range (m + n - 1), Miura.wt (m * n) (Miura.Bb m n r)
+'Miura.Lam_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Miura.disp_eq_levelSum : ∀ {V : Type u_1} [inst : Fintype V] (φ : V → ℤ) (lo : ℤ) (H : ℕ),
+  (∀ (v : V), lo ≤ φ v ∧ φ v ≤ lo + ↑H) → Miura.disp φ = Miura.levelSum φ lo H
+'Miura.disp_eq_levelSum' depends on axioms: [propext, Classical.choice, Quot.sound]
